@@ -1,8 +1,6 @@
 # Building Reliable Multi-Agent Workflows
 
-\<p align="center">
-&#x20; \<img src="assets/Presentation%20Slide.png" alt="Building Reliable Multi-Agent Workflows - AICD Summit Tunis 2026" width="100%">
-\</p>
+![Building Reliable Multi-Agent Workflows - AICD Summit Tunis 2026](./assets/PresentationSlide.png)
 
 **AICD Summit Tunis 2026 | December 6, 2026**
 
