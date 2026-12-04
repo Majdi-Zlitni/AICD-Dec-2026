@@ -8,6 +8,9 @@ function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [prioritySavingTaskId, setPrioritySavingTaskId] = useState(null);
+  const [priorityFilter, setPriorityFilter] = useState("All");
+
+  const visibleTasks = priorityFilter === "All" ? tasks : tasks.filter((task) => task.priority === priorityFilter);
 
   async function loadTasks() {
     setIsLoading(true);
@@ -111,7 +114,9 @@ function App() {
 
       {!isLoading && (
         <TaskList
-          tasks={tasks}
+          tasks={visibleTasks}
+          priorityFilter={priorityFilter}
+          onPriorityFilterChange={setPriorityFilter}
           onCompleteTask={handleCompleteTask}
           onReopenTask={handleReopenTask}
           onUpdateTask={handleUpdateTask}
