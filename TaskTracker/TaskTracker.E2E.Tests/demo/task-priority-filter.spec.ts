@@ -1,7 +1,7 @@
 import { test, expect, type Response } from "@playwright/test";
 import { deleteTaskViaApi } from "../helpers/tasks-api";
 
-test("filters tasks by priority without API requests and resets to All after reload", async ({ page, request }) => {
+test("demonstrates priority filtering without API requests and resets to All after reload", async ({ page, request }) => {
   test.setTimeout(90_000);
   const demoPauseMs = 1_200;
   const uniqueId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;

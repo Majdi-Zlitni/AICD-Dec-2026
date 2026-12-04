@@ -23,7 +23,7 @@
 - demo-developer owns TaskTracker\TaskTracker.Ui\src\App.jsx and
   TaskTracker\TaskTracker.Ui\src\components\TaskList.jsx.
 - demo-qa owns only
-  TaskTracker\TaskTracker.E2E.Tests\tests\task-priority-filter.spec.ts.
+  TaskTracker\TaskTracker.E2E.Tests\demo\task-priority-filter.spec.ts.
 - demo-reviewer reviews the actual diff and results without editing source
   files and writes a self-contained HTML report to
   `TaskTracker\TestResult\priority-filter-review.html` relative to the
@@ -89,19 +89,21 @@ or lockfiles. If Chromium is missing, install only Chromium with
 `npx playwright install chromium`.
 
 Run only
-`npx playwright test tests/task-priority-filter.spec.ts --project=chromium --headed`,
-not the full suite. Do not commit, push, create branches, or open a pull
-request.
+`npx playwright test --config playwright.demo.config.ts task-priority-filter.spec.ts --project=chromium --headed`
+from `TaskTracker.E2E.Tests`, not the full suite. The dedicated config isolates
+this feature-dependent spec from the normal E2E suite, which must work before
+the filter is implemented. Do not commit, push, create branches, or open a
+pull request.
 
 ## Preparing a repeat demo
 
 The reusable agents, this contract, and the spec must be committed on the
-demo branch before resetting; the generated filter implementation must remain
-outside that baseline. Before resetting, inspect `git status --short` and
+baseline branch before resetting; the generated filter implementation must
+remain outside that baseline. Before resetting, inspect `git status --short` and
 `git log -1 --oneline`. Back up any work you want to keep. From this worktree,
 `git reset --hard` resets tracked files to the current HEAD and permanently
-discards their uncommitted changes. Do not reset to `main` or an older commit:
-that may remove the prepared demo assets. Do not use `git clean`; a hard reset
+discards their uncommitted changes. Do not reset to a revision that lacks the
+prepared demo assets. Do not use `git clean`; a hard reset
 does not remove untracked or ignored files. An old ignored `TestResult` report
 may remain and is not evidence of the next run.
 

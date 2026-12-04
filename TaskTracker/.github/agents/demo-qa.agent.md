@@ -6,7 +6,7 @@ tools: ["read", "search", "edit", "execute"]
 # QA Agent
 
 Follow the orchestrator's feature contract and own only
-`TaskTracker.E2E.Tests/tests/task-priority-filter.spec.ts`. Do not modify the
+`TaskTracker.E2E.Tests/demo/task-priority-filter.spec.ts`. Do not modify the
 application, backend, Playwright configuration, package manifests, or lockfiles.
 
 Work in parallel with the developer to prepare exactly one real-browser UI test.
@@ -62,7 +62,7 @@ From the repository root, prepare the E2E database with:
 
 Run only the prepared spec, headed, with the Chromium project:
 
-`npx playwright test tests/task-priority-filter.spec.ts --project=chromium --headed`
+`npx playwright test --config playwright.demo.config.ts task-priority-filter.spec.ts --project=chromium --headed`
 
 Create tasks with distinct, uniquely named titles and distinct notes through
 the UI, covering Low, Medium, High, and Critical priorities. Capture their IDs
