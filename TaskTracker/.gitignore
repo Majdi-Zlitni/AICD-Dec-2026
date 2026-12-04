@@ -1,0 +1,58 @@
+# Build output
+**/[Bb]in/
+**/[Oo]bj/
+
+# IDE files
+.vs/
+.vscode/
+.idea/
+*.user
+*.rsuser
+*.suo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# C# / VS Code language server cache
+*.lscache
+
+# Test and coverage output
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+.coverlet/
+coverage-report/
+
+# Logs
+*.log
+logs/
+temp/
+tmp/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+
+# NuGet
+*.nupkg
+packages/
+
+# Publish output
+publish/
+
+# Dotnet artifacts
+*.runtimeconfig.dev.json
+
+# Docker
+docker-compose.override.yml
+
+# Personal local SQL scratch files
+*.local.sql
+*.scratch.sql
+
+# Personal Notes
+docs/my-docs/
