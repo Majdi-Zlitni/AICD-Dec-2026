@@ -19,6 +19,7 @@ Thumbs.db
 
 # Test and coverage output
 TestResults/
+TestResult/
 coverage/
 *.coverage
 *.coveragexml
